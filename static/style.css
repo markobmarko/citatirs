@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --bg-color: #0f172a; /* Tamno plava, osnova */
+    --text-main: #f1f5f9; /* Svetlo siva, skoro bela */
+    --accent-primary: #6366f1; /* Indigo, za akcente */
+    --accent-secondary: #a855f7; /* Ljubičasta, za gradijente */
+    --glass-bg: rgba(255, 255, 255, 0.03); /* Suptilno providna pozadina */
+    --glass-border: rgba(255, 255, 255, 0.08); /* Suptilni okvir */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    max-width: 1300px;
+    width: 100%;
+}
+
+/* Glassmorphism Kartice - Zajednički stil */
+.glass-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* --- Sidebar (Leva strana) --- */
+.sidebar {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ad-card {
+    text-align: center;
+    border: 2px dashed rgba(148, 163, 184, 0.3); /* Diskretan dashed okvir */
+    transition: 0.3s;
+}
+
+.ad-card:hover {
+    border-color: rgba(148, 163, 184, 0.6);
+}
+
+.ad-card h3 {
+    color: #94a3b8;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.ad-card p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.contact-card h3 {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.contact-card .email {
+    font-weight: 600;
+    color: var(--text-main);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    word-break: break-all;
+}
+
+/* --- Glavni Sadržaj (Sredina) --- */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quote-card {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efekat svetlosti iza citata */
+.quote-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, rgba(15, 23, 42, 0) 70%);
+    z-index: -1;
+}
+
+.quote-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.quote-text-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.quote-icon {
+    font-size: 2rem;
+    color: var(--glass-border);
+    font-weight: bold;
+}
+
+.quote-text {
+    font-family: 'Playfair Display', serif; /* Elegantni serif font */
+    font-size: 2.2rem;
+    line-height: 1.4;
+    font-style: italic;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.quote-author {
+    font-size: 1rem;
+    color: #94a3b8;
+    font-weight: 400;
+    margin: 0;
+}
+
+.btn-container {
+    margin-top: 20px;
+}
+
+.btn-next {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+.btn-next:active {
+    transform: translateY(1px);
+}
